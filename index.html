@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米兰体育 · 陪伴日常的运动伙伴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background: #fcfcfc;
+            color: #1f2a3a;
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2.5rem 1.5rem 4rem;
+            min-height: 100vh;
+        }
+
+        .page {
+            max-width: 680px;
+            width: 100%;
+        }
+
+        /* 极简分割线装饰 */
+        .divider-light {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d5dce5, transparent);
+            margin: 2.2rem 0;
+        }
+
+        /* 主标题 */
+        .hero-title {
+            font-size: 2.15rem;
+            font-weight: 350;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+            margin-top: 1.8rem;
+            color: #202b3a;
+            position: relative;
+        }
+
+        .hero-title::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: #b0c2d4;
+            margin: 1.4rem 0 1.8rem;
+            border-radius: 4px;
+        }
+
+        /* 开场短句——衬线感 */
+        .opener {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #455a6f;
+            background: #f0f4f9;
+            padding: 0.8rem 1.2rem;
+            border-radius: 24px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            letter-spacing: 0.01em;
+        }
+
+        .content p {
+            margin-bottom: 1.4rem;
+            font-size: 1rem;
+            color: #2b3749;
+        }
+
+        .content a {
+            color: #1f5b7a;
+            text-decoration: none;
+            border-bottom: 1px solid #bcccdb;
+            transition: border-color 0.25s, color 0.2s;
+            font-weight: 450;
+        }
+
+        .content a:hover {
+            border-bottom-color: #1f5b7a;
+            color: #0e3a52;
+        }
+
+        /* 特点卡片——纯粹留白＋细线 */
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .feature-item {
+            flex: 1 1 calc(50% - 0.6rem);
+            min-width: 150px;
+            background: #ffffff;
+            border: 1px solid #e6ecf2;
+            border-radius: 18px;
+            padding: 1.3rem 1.1rem 1.1rem;
+            transition: box-shadow 0.25s;
+        }
+
+        .feature-item:hover {
+            box-shadow: 0 6px 18px rgba(0, 20, 30, 0.04);
+        }
+
+        .feature-item h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.015em;
+            margin-bottom: 0.4rem;
+            color: #263544;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-item h3::before {
+            content: '○';
+            font-size: 0.9rem;
+            color: #8ba2b8;
+            margin-right: 4px;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #4d5f72;
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* 引用式温和结尾 */
+        .closing-note {
+            margin-top: 2.2rem;
+            padding: 1.2rem 1.6rem;
+            background: #f6f9fd;
+            border-radius: 28px;
+            border-left: 3px solid #b5cbd9;
+            font-style: normal;
+            color: #2b4055;
+        }
+
+        .closing-note span {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .closing-note .attribution {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: #6e859c;
+            letter-spacing: 0.02em;
+        }
+
+        /* FAQ 摘要 —— 极简折叠风格 */
+        .faq-mini {
+            margin: 2rem 0 1rem;
+        }
+
+        .faq-mini details {
+            border-bottom: 1px solid #e2eaf2;
+            padding: 0.7rem 0;
+        }
+
+        .faq-mini details[open] {
+            padding-bottom: 0.9rem;
+        }
+
+        .faq-mini summary {
+            font-weight: 480;
+            color: #1f354a;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .faq-mini summary::before {
+            content: '▸';
+            font-size: 0.9rem;
+            color: #8aa1b9;
+            transition: transform 0.2s;
+        }
+
+        .faq-mini details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini .answer {
+            margin-top: 0.6rem;
+            padding-left: 1.4rem;
+            color: #455b70;
+            font-size: 0.92rem;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #7d95ad;
+            text-align: center;
+            border-top: 1px solid #e4ebf2;
+            padding-top: 1.8rem;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1.8rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .feature-item {
+                flex: 1 1 100%;
+            }
+
+            .closing-note {
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 开场短句 -->
+        <div class="opener">每一个平凡的日子，都值得被好好动起来。</div>
+
+        <!-- hero 标题 -->
+        <h1 class="hero-title">在节奏里找到自己的呼吸<br>米兰体育的故事</h1>
+
+        <!-- 承接段落 -->
+        <div class="content">
+            <p>
+                运动从来不是一件需要咬牙坚持的事。它更像一种温和的陪伴——清晨的一小段拉伸，午后楼下快走十分钟，或是一周两次的球类活动。真正让人愿意重复的，不是突破极限的冲动，而是那种刚刚好的节奏感。<a href="https://zh-milanosport.com">米兰体育app</a> 正是从这样的日常念头里长出来的：一个不催促、不打扰，却总能在你身边给出一点提议的伙伴。
+            </p>
+            <p>
+                没有复杂的排行榜，也没有让人焦虑的打卡提醒。它更关心你「今天想怎样活动一下」——可能是跟着一段短课程舒展肩颈，也可能是约上邻居来一场轻松的羽毛球。运动本就是一种生活方式，不必非要大汗淋漓才算数。
+            </p>
+        </div>
+
+        <!-- 特点列表 -->
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3>轻量起步</h3>
+                <p>从五分钟的微运动开始，没有心理负担。适合任何基础的人。</p>
+            </div>
+            <div class="feature-item">
+                <h3>场景匹配</h3>
+                <p>居家、办公室、户外小广场……根据你所在的空间推荐合适的动作。</p>
+            </div>
+            <div class="feature-item">
+                <h3>温和节奏</h3>
+                <p>不设强制目标，运动时长与强度由你决定，保持舒适感。</p>
+            </div>
+            <div class="feature-item">
+                <h3>社区氛围</h3>
+                <p>附近的人组建小型运动圈，散步、拉伸、球类，自在参与。</p>
+            </div>
+        </div>
+
+        <!-- 自然融入链接的句子 (已经在上文嵌入, 这里再补一个不同位置的嵌入) -->
+        <div class="content" style="margin-top: -0.2rem;">
+            <p>
+                如果你也认同「运动是生活里的一件小事」，或许可以试试看 <a href="https://zh-milanosport.com">米兰体育app</a> 带给你的日常陪伴。它更像一个安静的朋友，在你想要活动的时候，递给你一个刚刚好的选择。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 (温和语气) -->
+        <div class="faq-mini">
+            <details>
+                <summary>适合完全没有运动基础的人吗？</summary>
+                <div class="answer">当然。内容设计从最轻柔的关节唤醒开始，你可以只做自己觉得舒服的部分，随时暂停。</div>
+            </details>
+            <details>
+                <summary>需要购买额外设备吗？</summary>
+                <div class="answer">不需要。绝大多数活动利用自身体重和日常环境即可完成。部分场景可能建议小哑铃或弹力带，但非必须。</div>
+            </details>
+            <details>
+                <summary>会推荐很激烈的课程吗？</summary>
+                <div class="answer">不会。推荐逻辑优先匹配你最近完成的运动时长与主观感受，保持循序渐进。你也可以主动筛选低强度标签。</div>
+            </details>
+        </div>
+
+        <!-- 温和结尾 -->
+        <div class="closing-note">
+            <span>让运动回归生活原本的样子——不必赶路，只需感受。</span>
+            <span class="attribution">—— 米兰体育 · 日常运动伙伴</span>
+        </div>
+
+        <div class="footer-note">
+            米兰体育 · 以温和的方式，陪你走过每一个寻常日子
+        </div>
+    </div>
+</body>
+</html>
